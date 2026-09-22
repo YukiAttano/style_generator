@@ -14,6 +14,7 @@ import "../../builder_mixins/of_gen.dart";
 import "../../data/annotated_element.dart";
 import "../../data/annotation_converter/annotation_converter.dart";
 import "../../data/variable.dart";
+import "../../extensions/dart_type_extension.dart";
 import "../../extensions/element/class_element_extension.dart";
 import "../../extensions/element/type_parameter_element_list_extension_.dart";
 import "../../extensions/element/type_parameterized_element_extension.dart";
@@ -132,7 +133,7 @@ final class StyleGenerator extends Generator<Style, StyleKeyInternal, StyleConfi
       // into our fallback constructor
       FormalParameterElement p = params.first;
       if (p.isPositional) {
-        if (p.type == store.buildContextType) {
+        if (p.type.isSameAs(store.buildContextType)) {
           return Variable(element: p);
         } else {
           return null;

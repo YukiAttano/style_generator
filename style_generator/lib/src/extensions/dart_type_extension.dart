@@ -119,6 +119,8 @@ extension DartTypeExtension on DartType {
   }
 
   bool isSubtypeOf(LibraryElement lib, DartType other) => lib.typeSystem.isSubtypeOf(this, other);
+
+  bool isSameAs(DartType other) => element?.name == other.element?.name && element?.library?.identifier == other.element?.library?.identifier;
 }
 
 extension InterfaceTypeExtension on InterfaceType {

@@ -24,7 +24,7 @@ class LookupStore {
   static const String copyWithAnnotationPackage = "package:style_generator_annotation/copy_with_generator_annotation.dart";
   static const String equalityAnnotationPackage = "package:style_generator_annotation/equality_generator_annotation.dart";
   static const String toStringAnnotationPackage = "package:style_generator_annotation/to_string_generator_annotation.dart";
-  static const String materialPackage = "package:flutter/material.dart";
+  static const String widgetsPackage = "package:flutter/widgets.dart";
 
   static const String styleKeyName = StyleKeyInternal.srcAnnotationName;
   static const String styleName = StyleConfig.srcAnnotationName;
@@ -70,7 +70,7 @@ class LookupStore {
     if (_isInitialized) return Future.value();
 
     await _initStyle(buildStep);
-    await _initMaterial(buildStep);
+    await _initBuildContext(buildStep);
 
     _isInitialized = true;
   }
@@ -129,10 +129,10 @@ class LookupStore {
     }
   }
 
-  Future<void> _initMaterial(BuildStep buildStep) async {
-    AssetId materialAsset = AssetId.resolve(Uri.parse(materialPackage));
-    LibraryElement materialLib = await buildStep.resolver.libraryFor(materialAsset);
-    ClassElement? buildContextElement = materialLib.exportNamespace.get2(buildContextName) as ClassElement?;
+  Future<void> _initBuildContext(BuildStep buildStep) async {
+    AssetId widgetsAsset = AssetId.resolve(Uri.parse(widgetsPackage));
+    LibraryElement widgetsLib = await buildStep.resolver.libraryFor(widgetsAsset);
+    ClassElement? buildContextElement = widgetsLib.exportNamespace.get2(buildContextName) as ClassElement?;
 
     if (buildContextElement != null) {
       _dartTypes[buildContextName] = buildContextElement.thisType.extensionTypeErasure;

@@ -1,3 +1,7 @@
+## 0.3.1
+
+* Fix a bug, where the Styles 'of' constructor wasn't generated (reported in Flutter 3.47.5) because of failed precondition check
+
 ## 0.3.0
 
 * Add quotation marks for String types in toString method
