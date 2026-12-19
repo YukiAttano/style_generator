@@ -117,7 +117,7 @@
     },
     {
       "name": "flutter",
-      "rootUri": "file:///Users/yukiattano/.puro/envs/3.47.2/flutter/packages/flutter",
+      "rootUri": "file:///Users/yukiattano/.puro/envs/stable/flutter/packages/flutter",
       "packageUri": "lib/",
       "languageVersion": "3.11"
     },
@@ -249,7 +249,7 @@
     },
     {
       "name": "sky_engine",
-      "rootUri": "file:///Users/yukiattano/.puro/envs/3.47.2/flutter/bin/cache/pkg/sky_engine",
+      "rootUri": "file:///Users/yukiattano/.puro/envs/stable/flutter/bin/cache/pkg/sky_engine",
       "packageUri": "lib/",
       "languageVersion": "3.11"
     },
@@ -339,8 +339,8 @@
     }
   ],
   "generator": "pub",
-  "generatorVersion": "3.13.2",
-  "flutterRoot": "file:///Users/yukiattano/.puro/envs/3.47.2/flutter",
-  "flutterVersion": "3.47.2",
+  "generatorVersion": "3.13.4",
+  "flutterRoot": "file:///Users/yukiattano/.puro/envs/stable/flutter",
+  "flutterVersion": "3.47.5",
   "pubCache": "file:///Users/yukiattano/.puro/shared/pub_cache"
 }
