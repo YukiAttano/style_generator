@@ -67,25 +67,18 @@ extension ConstructorDeclarationExtension on ConstructorDeclaration {
     return map;
   }
 
-  void _handleArguments(InitializerFieldMap map, NodeList<Expression> arguments, ParameterLookup lookup) {
+  void _handleArguments(InitializerFieldMap map, NodeList<Argument> arguments, ParameterLookup lookup) {
     for (var argument in arguments) {
-      Expression? expr;
-
-      switch (argument) {
-        case SimpleIdentifier():
-          expr = argument;
-        case NamedExpression():
-          expr = argument.expression;
-      }
+      Expression expr = argument.argumentExpression;
 
       if (expr is BinaryExpression) expr = expr.leftOperand;
 
       switch (expr) {
         case SimpleIdentifier():
           map.addListToList(expr.name, lookup(argument.correspondingParameter!));
-        //map[expr.name] = lookup(argument.correspondingParameter!);
+          //map[expr.name] = lookup(argument.correspondingParameter!);
 
-        // //argument.correspondingParameter!.displayName;
+          // //argument.correspondingParameter!.displayName;
       }
     }
   }

@@ -26,7 +26,7 @@ class AnnotationParameterLookupVisitor extends RecursiveAstVisitor<void> {
   void visitFieldFormalParameter(FieldFormalParameter node) {
     if (result != null) return;
 
-    _evaluateNote(node);
+    _evaluateNode(node);
 
     super.visitFieldFormalParameter(node);
   }
@@ -35,24 +35,24 @@ class AnnotationParameterLookupVisitor extends RecursiveAstVisitor<void> {
   void visitFieldDeclaration(FieldDeclaration node) {
     if (result != null) return;
 
-    _evaluateNote(node);
+    _evaluateNode(node);
 
     return super.visitFieldDeclaration(node);
   }
 
-  void _evaluateNote(AnnotatedNode node) {
+  void _evaluateNode(AnnotatedNode node) {
     for (var meta in node.metadata) {
-      var list = meta.arguments?.arguments ?? [];
+      var arguments = meta.arguments?.arguments ?? const <Argument>[];
 
-      for (var a in list) {
-        if (a is NamedExpression && a.name.label.name == parameterName) {
-          Expression expr = a.expression;
+      for (var arg in arguments) {
+        if (arg is NamedArgument && arg.name.lexeme == parameterName) {
+          Expression expr = arg.argumentExpression;
 
           Element? referred = _getElementFromExpression(expr);
 
           if (referred == null) {
             unrecognizedExpression(expr, node);
-          } else if (referred is ExecutableElement && element != null && referred == element) {
+          } else if (referred is ExecutableElement && referred == element) {
             result = expr.toSource();
           }
         }

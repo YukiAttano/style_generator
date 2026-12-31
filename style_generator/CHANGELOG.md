@@ -1,3 +1,8 @@
+## 0.3.3
+
+* Support `build: ">=3.0.0 <6.0.0"`
+* Support `analyzer: ">=13.0.0 <15.0.0"`
+
 ## 0.3.2
 
 * Constrain to Flutter versions lower than 3.50.0 (before the ui library split)
