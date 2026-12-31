@@ -1,3 +1,10 @@
+## 0.3.2
+
+* Constrain to Flutter versions lower than 3.50.0 (before the ui library split)
+* Fix adding empty import statements (`import '';`) in generated files
+* Known limitation: 
+  * Annotations on classes without an explicit constructor do not work
+
 ## 0.3.1
 
 * Fix a bug, where the Styles 'of' constructor wasn't generated (reported in Flutter 3.47.5) because of failed precondition check

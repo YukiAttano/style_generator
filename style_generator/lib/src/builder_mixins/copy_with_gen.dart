@@ -12,6 +12,8 @@ class CopyWithGenResult {
   final String content;
 
   /// Additional code that [content] depends on
+  ///
+  /// Should contain similar imports only once
   final Iterable<ResolvedImport> imports;
 
   const CopyWithGenResult({this.content = "", this.imports = const []});

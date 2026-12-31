@@ -32,7 +32,7 @@ class ResolvedType {
   final TypeAnnotation? typeAnnotation;
 
   /// whether code gen tools require to add this import, if they list imports
-  bool get requireImport => !type.isFromDartCore || typeImport.hasPrefix;
+  bool get requireImport => (!type.isFromDartCore || typeImport.hasPrefix) && type is! DynamicType;
 
   /// set, if the [type] is defined with a prefix `pre.Type variable`
   ///

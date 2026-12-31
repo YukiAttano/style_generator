@@ -1,5 +1,6 @@
 class ResolvedImport {
   final String prefix;
+  /// May be empty in case `dynamic` was used as source
   final Uri uri;
 
   bool get hasPrefix => prefix.isNotEmpty;
