@@ -1,3 +1,7 @@
+## 0.3.4
+
+* Remove Flutter version constraint
+
 ## 0.3.3
 
 * Support `build: ">=3.0.0 <6.0.0"`
@@ -8,7 +12,7 @@
 * Constrain to Flutter versions lower than 3.50.0 (before the ui library split)
 * Fix adding empty import statements (`import '';`) in generated files
 * Known limitation: 
-  * Annotations on classes without an explicit constructor do not work
+  * (Some) annotations on classes without an explicit constructor do not work
 
 ## 0.3.1
 
